@@ -1,0 +1,155 @@
+<html lang="pt-BR"><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Memória - Neon Gamer | Jogos Digitais</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;background:#0f0f1e;color:#fff;min-height:100vh;padding:24px 14px}
+.container{max-width:720px;margin:0 auto;text-align:center}
+.badge{background:#7b2ff7;color:#fff;display:inline-block;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:bold;letter-spacing:.5px}
+h1{font-size:44px;margin:16px 0 8px}
+h1 span{color:#00e5ff;text-shadow:0 0 18px #00e5ff}
+.subtitle{color:#c9c9e0;margin-bottom:20px}
+.placar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.stat{background:#1e1e35;border:1px solid #33335a;padding:10px 14px;border-radius:12px;font-size:15px}
+.stat strong{color:#00e5ff}
+#reiniciar{background:#ff2d95;color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:15px}
+#reiniciar:hover{opacity:.85}
+.tabuleiro{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;perspective:800px}
+.carta{aspect-ratio:1;background:transparent;border:none;cursor:pointer;perspective:800px}
+.carta-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s}
+.carta.virada .carta-inner{transform:rotateY(180deg)}
+.carta-frente,.carta-verso{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:16px;backface-visibility:hidden;font-size:38px}
+.carta-verso{background:linear-gradient(135deg,#7b2ff7,#00e5ff);border:2px solid #ffffff33;font-size:34px}
+.carta-frente{background:#fff;color:#111;transform:rotateY(180deg)}
+.carta.acertou .carta-frente{background:#d6ffdf;border:3px solid #00c853}
+.mensagem{margin-top:18px;color:#c9c9e0;min-height:22px}
+footer{margin-top:14px;color:#8888a8;font-size:12px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-card{background:#1e1e35;padding:32px 24px;border-radius:20px;max-width:400px;width:100%;text-align:center;border:2px solid #00e5ff}
+.trofeu{font-size:56px}
+.modal-card h2{margin:10px 0}
+.modal-card p{color:#c9c9e0;margin-bottom:18px}
+#jogar-novamente{background:#00e5ff;color:#111;border:none;padding:12px 20px;border-radius:12px;font-weight:bold;cursor:pointer;font-size:16px}
+.escondido{display:none}
+@media(max-width:480px){h1{font-size:32px}.carta-frente,.carta-verso{font-size:28px}.tabuleiro{gap:8px}}
+</style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="badge">🎮 JOGOS DIGITAIS • PROJETO INTEGRADO</p>
+      <h1>Jogo da <span>Memória</span></h1>
+      <p class="subtitle">Encontre os 8 pares. Vire duas cartas por vez e teste sua memória gamer!</p>
+    </header>
+
+    <div class="placar">
+      <div class="stat">⏱️ Tempo <strong id="tempo">00:00</strong></div>
+      <div class="stat">🃏 Jogadas <strong id="jogadas">0</strong></div>
+      <div class="stat">🏆 Pares <strong id="pares">0 / 8</strong></div>
+      <button id="reiniciar" type="button">🔄 Reiniciar</button>
+    </div>
+
+    <div id="tabuleiro" class="tabuleiro"><button class="carta" type="button" data-simbolo="👾"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">👾</span></span></button><button class="carta" type="button" data-simbolo="🎲"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🎲</span></span></button><button class="carta" type="button" data-simbolo="🎮"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🎮</span></span></button><button class="carta" type="button" data-simbolo="🏆"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🏆</span></span></button><button class="carta" type="button" data-simbolo="🧩"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🧩</span></span></button><button class="carta" type="button" data-simbolo="👾"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">👾</span></span></button><button class="carta" type="button" data-simbolo="💎"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">💎</span></span></button><button class="carta" type="button" data-simbolo="🧩"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🧩</span></span></button><button class="carta" type="button" data-simbolo="🎯"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🎯</span></span></button><button class="carta" type="button" data-simbolo="🕹️"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🕹️</span></span></button><button class="carta" type="button" data-simbolo="🕹️"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🕹️</span></span></button><button class="carta" type="button" data-simbolo="🏆"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🏆</span></span></button><button class="carta" type="button" data-simbolo="🎮"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🎮</span></span></button><button class="carta" type="button" data-simbolo="💎"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">💎</span></span></button><button class="carta" type="button" data-simbolo="🎯"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🎯</span></span></button><button class="carta" type="button" data-simbolo="🎲"><span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">🎲</span></span></button></div>
+
+    <p id="mensagem" class="mensagem">Boa sorte! Clique em uma carta para começar.</p>
+
+    <footer>
+      <p>Feito com HTML5 • CSS • JavaScript puro — Projeto Integrado Jogos Digitais</p>
+    </footer>
+  </main>
+
+  <div id="modal" class="modal escondido">
+    <div class="modal-card">
+      <div class="trofeu">🏆</div>
+      <h2>Você venceu!</h2>
+      <p id="resultado-final"></p>
+      <button id="jogar-novamente" type="button">Jogar novamente 🎮</button>
+    </div>
+  </div>
+
+<script>const simbolos = ['🎮','🕹️','👾','🧩','🎲','🎯','🏆','💎'];
+const tabuleiro = document.getElementById('tabuleiro');
+const elTempo = document.getElementById('tempo');
+const elJogadas = document.getElementById('jogadas');
+const elPares = document.getElementById('pares');
+const elMensagem = document.getElementById('mensagem');
+const modal = document.getElementById('modal');
+const resultadoFinal = document.getElementById('resultado-final');
+
+let primeiraCarta = null, segundaCarta = null, travado = false;
+let jogadas = 0, pares = 0, segundos = 0, intervalo = null, comecou = false;
+
+function embaralhar(arr){
+  for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; }
+  return arr;
+}
+function formatarTempo(s){ const m=String(Math.floor(s/60)).padStart(2,'0'); const ss=String(s%60).padStart(2,'0'); return m+':'+ss; }
+function iniciarTempo(){ if(comecou) return; comecou=true; intervalo=setInterval(()=>{ segundos++; elTempo.textContent=formatarTempo(segundos); },1000); }
+
+function criarJogo(){
+  tabuleiro.innerHTML=''; primeiraCarta=null; segundaCarta=null; travado=false;
+  jogadas=0; pares=0; segundos=0; comecou=false; clearInterval(intervalo);
+  elJogadas.textContent='0'; elPares.textContent='0 / 8'; elTempo.textContent='00:00';
+  elMensagem.textContent='Boa sorte! Clique em uma carta para começar.';
+  modal.classList.add('escondido');
+  const baralho = embaralhar([...simbolos, ...simbolos]);
+  baralho.forEach(simbolo=>{
+    const btn=document.createElement('button'); btn.className='carta'; btn.type='button';
+    btn.innerHTML=`<span class="carta-inner"><span class="carta-verso">🎮</span><span class="carta-frente">${simbolo}</span></span>`;
+    btn.dataset.simbolo=simbolo;
+    btn.addEventListener('click',()=>virarCarta(btn));
+    tabuleiro.appendChild(btn);
+  });
+}
+
+function virarCarta(carta){
+  if(travado || carta===primeiraCarta || carta.classList.contains('virada')) return;
+  iniciarTempo();
+  carta.classList.add('virada');
+  if(!primeiraCarta){ primeiraCarta=carta; return; }
+  segundaCarta=carta; jogadas++; elJogadas.textContent=jogadas;
+  if(primeiraCarta.dataset.simbolo===segundaCarta.dataset.simbolo){
+    primeiraCarta.classList.add('acertou'); segundaCarta.classList.add('acertou');
+    pares++; elPares.textContent=pares+' / 8';
+    elMensagem.textContent='Muito bem! Você achou um par! 🎉';
+    primeiraCarta=null; segundaCarta=null;
+    if(pares===8){
+      clearInterval(intervalo);
+      setTimeout(()=>{
+        resultadoFinal.textContent=`Você completou em ${jogadas} jogadas e ${formatarTempo(segundos)}!`;
+        modal.classList.remove('escondido');
+      },600);
+    }
+  } else {
+    travado=true; elMensagem.textContent='Ops... tente de novo!';
+    setTimeout(()=>{ primeiraCarta.classList.remove('virada'); segundaCarta.classList.remove('virada'); primeiraCarta=null; segundaCarta=null; travado=false; },800);
+  }
+}
+document.getElementById('reiniciar').addEventListener('click', criarJogo);
+document.getElementById('jogar-novamente').addEventListener('click', criarJogo);
+criarJogo();
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
